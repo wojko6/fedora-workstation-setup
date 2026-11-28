@@ -14,6 +14,12 @@ what is already physically accepted.
 
 The roadmap must never blur planned work into the accepted desired state.
 
+## 2026-11-28 — Browser efficiency checkpoint
+
+- Within-Brave optimization complete for bounded operator-reported tests: memory discard, H.264/HEVC/VP9 VA-API and interactive stability; retain local configuration. [Evidence and rollback](docs/labs/browsers/results/2026-11-28-brave-origin-efficiency.md).
+- Follow-up: GPU sandbox and Yama policy review, ANGLE diagnostics, Mesa/Freeworld compatibility and codec regression checks after updates. No security-policy change approved; actual rollback not exercised.
+- Matched cross-browser comparisons and migration gates remain pending; no installer or restore baseline promotion.
+
 ## Last fully validated reproducible baseline (historical)
 
 ~~~text
