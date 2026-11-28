@@ -338,3 +338,62 @@ simplification and behavioral consistency over adding another visual effect.
 - [Polish UI terminology](../../localization/STYLE-GUIDE.md)
 - [Fedora project status](../../PROJECT-STATUS.md)
 - [Fedora roadmap](../../ROADMAP.md)
+
+## 11. Graphite 2.0 — direction checkpoint (2026-11-28)
+
+**Status: PROPOSED design direction; no platform implementation or new palette adopted.**
+
+The operator agreed to develop Graphite as a platform-neutral design standard
+with Fedora KDE as the first reference platform. LiberNT is an optional
+future portability target, conditional on its maturity and available native
+UI APIs. Share semantic tokens and interaction requirements, not assumptions
+that the same binaries, compositor or toolkit will work on both systems.
+Retain existing accepted desktop behavior until separately reviewed.
+
+Use Microsoft Fluent/Windows 10–11 and Apple HIG as complementary
+inspiration, alongside native KDE conventions. Choose patterns for actual
+usability, not visual imitation. Existing palette and geometry candidates
+remain provisional; do not replace them with unvalidated mockup values.
+Future documentation may separate Foundations, Components, Motion, Shell,
+Settings, Localization, Accessibility and Platform Integration once decisions
+require it. This file remains the canonical cross-application standard.
+
+### Motion and input — candidate requirements
+
+| ID | Proposed rule |
+| --- | --- |
+| GM-MENU-001 | Context menus appear at final content dimensions; no unsolicited size changes, scale/reveal-from-point, focus loss or artificial opening delay. Immediate appearance is preferred; optional opacity-only motion must not block interaction. |
+| GM-SCROLL-001 | Scrolling responds immediately, supports reversal and continuous input, respects precision touchpad, keyboard and scrollbar use, and does not override reduced-motion preferences. Do not impose one wheel curve on all toolkits without evidence. |
+| GM-MOTION-001 | Window and control transitions are interruptible, respect reduced motion, preserve focus and input, and never conceal layout defects. Provide an immediate fallback. |
+
+Illustrative candidate durations (not measured or adopted): hover 80–120 ms,
+press 80–100 ms, tab change 150 ms, window opening 180–220 ms, closing
+150–180 ms, minimize 250 ms, restore 220 ms, desktop switch 250 ms, panel
+expansion 180 ms. These refine the earlier ranges only as proposals; no
+mandatory context-menu animation. Evaluate latency and frame stability in
+the real session before acceptance.
+
+The LinuxFiles pilot provides evidence for GM-MENU-001: focus loss and
+post-open content changes were addressed in LF.06/LF.06B, with bounded
+operator acceptance. A remaining opening-motion effect is unresolved
+(LF.06C HOLD_LIMIT); private Wayland renders alone did not reproduce it.
+This is not evidence that KWin is the cause, nor that the entire app
+complies with Graphite. Settings scrolling remains unverified.
+
+### Future shell and settings concepts
+
+- Reuse [Universal Tabs for GNOME](https://github.com/wojko6/engineering-ideas/tree/main/ideas/gnome-universal-tabs)
+  as prior conceptual work. Assess existing [Window Groups](https://github.com/eugene-lesnov/kwin-window-groups)
+  and [HyprKwin](https://github.com/DGBooth/HyprKwin) before implementing
+  Sets-style grouping. Neither is validated on this workstation; internal
+  KWin API dependencies require particular compatibility review.
+- Explore a Windows 10/11-inspired settings information architecture:
+  searchable categories, consistent sidebar and cards, retaining native KDE
+  Configuration Modules where feasible. No commitment to a new frontend,
+  compositor fork or replacement configuration backend.
+- Review the real user problem, available upstream solutions, maintenance cost
+  and minimal acceptance test before starting a new implementation. Use
+  conceptual design work to keep coding-agent tasks narrowly scoped.
+
+All new design proposals remain separate from installation and deployment
+authorization. Existing rollback and acceptance requirements remain in force.
