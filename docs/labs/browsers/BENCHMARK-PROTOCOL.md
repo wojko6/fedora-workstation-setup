@@ -1,6 +1,6 @@
 # Browser benchmark protocol — v0.1
 
-Status: planned, not yet executed. Use deterministic local measurement scripts rather than AI for data collection.
+Status: matched cross-browser protocol planned, not yet executed. A bounded within-Brave optimization study was completed on 2026-11-28; see [evidence and deviations](results/2026-11-28-brave-origin-efficiency.md). Use deterministic local measurement scripts rather than AI for data collection.
 
 ## Environment
 

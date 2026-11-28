@@ -8,7 +8,7 @@ This lab compares real-world browser resource use, functionality, privacy contro
 
 | Browser | Role | Current evidence |
 | --- | --- | --- |
-| Brave | Production reference | Benchmark pending |
+| Brave | Production reference | Within-browser optimization PASS_WITH_REVIEW (2026-11-28); matched comparison pending |
 | Helium | Chromium-based candidate | Installed; bounded Widevine smoke test passed on 2026-11-27 |
 | Ladybird | Independent-engine experimental candidate | Not benchmarked; pre-release maturity and security must be reviewed before use |
 | Servo-based browsers (e.g. Hermes) | Research candidates | Not benchmarked; no production recommendation |
@@ -17,6 +17,7 @@ This lab compares real-world browser resource use, functionality, privacy contro
 
 - [Benchmark protocol](BENCHMARK-PROTOCOL.md) — repeatable workloads, measurements and acceptance gates.
 - [2026-11-27 — Helium Widevine](results/2026-11-27-helium-widevine.md) — bounded operator-reported DRM smoke test.
+- [2026-11-28 — Brave Origin efficiency](results/2026-11-28-brave-origin-efficiency.md) — PSS, VA-API, controlled multimedia A/B, security review and rollback preview.
 - Future results: `results/YYYY-MM-DD-<browser-or-comparison>.md`, with sanitized machine-readable aggregates where useful.
 
 ## Next steps
