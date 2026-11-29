@@ -44,6 +44,10 @@ This directory contains the reviewed operational and validation documentation fo
 - [INC-001 — DNS resolution failure (2026-11-16)](labs/helpdesk/INC-001-dns-resolution-failure-2026-11-16.md) — isolated Debian 13/VirtualBox NAT incident simulation, verified symptom/recovery, root-cause analysis, English Service Desk closure note and CV-safe lab description. **Training exercise, not a production incident.**
 - [INC-002 — DHCP client lease loss and network recovery (2026-11-16)](labs/helpdesk/INC-002-dhcp-lease-loss-and-recovery-2026-11-16.md) — VirtualBox NAT guest lease release/reacquisition, diagnosis and post-fix checks; during-outage ping failure operator-reported without captured console output. **Training exercise, not a production incident.**
 
+## Practical networking labs
+
+- [NET-001 — Dynamic routing and failover (2026-11-28)](labs/networking/NET-001-dynamic-routing-and-failover-2026-11-28.md) — simulated RIP/OSPF/EIGRP, static fallback, loopbacks and passive interfaces; selected fault/recovery paths verified, network-wide and convergence-time testing not performed. **Training lab, not production.**
+
 ## Experimental software and integrations
 
 - [Graphite Efficiency Lab — Browser comparisons](labs/browsers/README.md) — repeatable browser benchmarks and bounded Helium Widevine evidence; no default-browser migration or restore promotion approved.
