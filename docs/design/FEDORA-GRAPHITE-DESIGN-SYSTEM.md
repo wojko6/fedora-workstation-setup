@@ -397,3 +397,132 @@ complies with Graphite. Settings scrolling remains unverified.
 
 All new design proposals remain separate from installation and deployment
 authorization. Existing rollback and acceptance requirements remain in force.
+
+
+## 12. Graphite 2.0 — approved design direction (2026-11-29)
+
+**GDS2.01–GDS2.09: design checkpoint approved by the operator.**
+Implementation, runtime acceptance and deployment remain HOLD. This section
+supersedes earlier *candidate* palette and geometry values for new 2.0
+prototypes; sections 1–11 are retained as historical context and general
+policy. It does not modify the existing desktop or imply adoption of a live
+theme. See [machine-readable reference tokens](GRAPHITE-2.0-TOKENS.json)
+(GDS2.10). These are a small project-local JSON contract, not a claim of
+conformance to an external design-token schema.
+
+### Foundations — GDS2.01–04
+
+| Decision | Selected direction |
+| --- | --- |
+| Palette | Graphite Charcoal, dark |
+| Typography | Inter; platform sans-serif fallback with Polish glyph coverage |
+| Geometry | Balanced |
+| Iconography | Microsoft Fluent System Icons, regular outline for actions |
+
+Reference colors: canvas `#1A1A1A`, surface `#242424`, raised `#303030`,
+hover `#383838`, subtle border `#414141`, accent `#87ACC7`, primary text
+`#E8EBEE`, secondary text `#B6C0C8`, disabled text `#87939E`, success
+`#83B99A`, warning `#E0B778`, error `#E39A9A`. Use dark text on a filled
+accent button. Selection, hover and focus must be distinguishable by more
+than color alone when necessary. No finalized light palette.
+
+Reference type scale: 24 / 20 / 16 / 14 / 13 / 12 logical px for page title,
+section, group, body, compact and metadata; weights 400/500. Respect text
+scaling and native font metrics. Balanced: 8 px controls, 12 px cards,
+36 px standard controls, 32 px list rows, spacing 4/8/12/16/24/32 px.
+Icons: 16/20/24/32 px according to role; keep original application branding.
+Actual Fluent asset mapping, licensing/attribution and native semantic icon
+fallback coverage must be verified before distribution. Do not bundle fonts
+or icons without checking their applicable licenses.
+
+### Components — GDS2.05
+
+Reference gallery: primary, secondary and destructive buttons; text/search
+fields; switches (42 x 24); checkboxes (20 x 20); tabs (36); cards (radius 12);
+menus (radius 8, row 32); dialogs (radius 12); toolbar (44); sidebar rows (36);
+separators (1); loading, empty, success, warning and error states.
+
+**GDS2-SLIDER-001:** Windows 11 / Fluent-inspired slider with 4 px track,
+20 px circular thumb, steel-blue active track and graphite thumb ring;
+subtle hover/pressed inner-circle change. Immediate pointer and keyboard
+input, visible focus, accessible value and adequate target area. The
+original inactive track `#555555` needs contrast refinement; candidate
+`#737373` is proposed below. Use native widget semantics, not a decorative
+replacement with lost keyboard or screen-reader behavior.
+
+### Motion — GDS2.06
+
+Maintain GM-MENU-001, GM-SCROLL-001 and GM-MOTION-001. Reference timings:
+window open 200 ms, close 160 ms, minimize 250 ms, restore 220 ms, tab/page
+150 ms, hover 100 ms, switch 120 ms, context menu 0 ms (final geometry from
+first visible frame). These are prototype targets, not measured runtime
+results. Existing KWin window behavior and Magic Lamp remain unchanged.
+Preserve interruption, reversal, immediate input, reduced motion and
+native compositor ownership. Validate frame pacing on actual hardware;
+do not equate a 180 Hz display with measured 180 fps rendering.
+
+### Architecture — GDS2.07
+
+Use a versioned central semantic token contract and small toolkit adapters
+(Qt Widgets, Qt Quick/QML, Uno, GTK and web) as needed. Separate token
+definitions, resource mappings, component behavior, compatibility evidence
+and activation. The initial reference is Fedora KDE Wayland; LiberNT is a
+conditional future target. Prefer supported toolkit hooks, no global
+injection into vendor apps. Existing applications may have documented
+exceptions. Check compatibility against exact application/toolkit versions
+before activating adapters; reject unknown combinations, preserve the last
+known-good profile and permit rollback. No terminal redesign, settings
+replacement, new file-manager fork or new compositor authorized here.
+
+### Quality — GDS2.08
+
+Target WCAG AA contrast (normal text 4.5:1, large text and essential non-text
+3:1 where applicable). Verify normal/hover/focus/pressed/selected/disabled/error,
+keyboard navigation and escape/focus return, accessible labels and values,
+Polish strings, long text, scaling 100/125/150/200%, resize and clipping,
+motion and reduced motion, stability, resource cost and rollback. Check
+unrelated application behavior. Report PASS/FAIL/NOT_TESTED separately for
+each test. User design approval is not runtime acceptance.
+
+Calculated opaque sRGB contrast for representative pairs (rounded, not
+rendered UI measurements):
+
+| Pair | Ratio | Result |
+| --- | ---: | --- |
+| Primary / canvas | 14.54:1 | meets target |
+| Secondary / canvas | 9.42:1 | meets target |
+| Accent / canvas | 7.26:1 | meets target |
+| Subtle border / canvas | 1.70:1 | below target |
+| Primary / hover | 9.80:1 | meets target |
+| Secondary / hover | 6.34:1 | meets target |
+| On accent / accent | 7.26:1 | meets target |
+| Control border candidate / raised | 3.34:1 | meets target |
+| Inactive track candidate / surface | 3.27:1 | meets target |
+| Original inactive track / surface | 2.08:1 | below target |
+
+Subtle borders are decorative only; propose `#808080` for essential control
+boundaries and `#737373` for the inactive slider track on surface. These
+additional tokens are **provisional**, not changes to the approved palette.
+Other actual foreground/background pairs, focus indicators, antialiasing
+and accessible widget semantics require separate review.
+
+### Next step — GDS2.11 isolated Component Gallery
+
+Evaluate a minimal Qt Widgets gallery first because Qt is the native KDE
+reference and existing Graphite code uses Qt. Reuse an existing local
+gallery or scaffold if suitable; no new product repository or daemon.
+Use the token file as input, not duplicated hard-coded values. Show core
+components, Fluent-style slider, menus, focus, states, Polish labels,
+reduced motion and scale-friendly layout. Prototype-only; do not modify
+system theme, KWin, default applications, existing production packages or
+other agents' worktrees. Use an isolated build/profile, no installation,
+and document actual vs missing Fluent/Inter resources. Capture reproducible
+build and test results; operator visual acceptance precedes further
+integration. No automatic promotion.
+
+```text
+DESIGN_DIRECTION=APPROVED
+REFERENCE_TOKENS=DESIGN_CANDIDATE
+RUNTIME_VALIDATION=NOT_TESTED
+DEPLOYMENT_GATE=HOLD
+```
