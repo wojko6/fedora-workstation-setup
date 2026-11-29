@@ -705,3 +705,141 @@ OPENXPLORER_TARGET_SUCCESSOR=YES
 PRODUCTION_MIGRATION=HOLD
 DEPLOYMENT_GATE=HOLD
 ```
+
+
+## 14. Graphite Desktop 2.0 — local appearance checkpoint (2026-11-29 evening)
+
+This section supersedes the earlier blanket prohibition on KDE appearance
+changes only for the explicit, operator-approved user-local changes below.
+No production file-manager migration, global Union activation, kernel,
+driver, KWin behavior or terminal-specific redesign is authorized. The
+canonical design.2 tokens are unchanged; the desktop mappings are bounded
+implementations, not full component or motion conformance.
+
+### GDS2.19 — window decorations
+
+Operator moved KWin window buttons to the right: `ButtonsOnLeft=`,
+`ButtonsOnRight=IAX` (minimize, maximize/restore, close), with
+`BorderSize=Tiny`. A separate user-local Aurorae candidate
+`~/.local/share/aurorae/themes/GraphiteCharcoal-Dark-v01` was derived from
+MacGoldenGateLiquidKde-Dark (Lester Cordero Murillo, GPL-3.0). Four SVGs
+(minimize, maximize, restore, close) use monochrome glyphs and eight
+existing state IDs, including red close hover/press. Preserve original
+16 x 16 button assets, geometry, shadow, decoration.svg and attribution.
+Original theme remains the fallback. Operator visually accepted the result
+and chose to keep it; maximization/restoration were demonstrated in a video.
+Close hover and minimization were not independently confirmed by the video.
+Do not claim 180 Hz performance from a 30 FPS capture.
+
+### GDS2.20 — desktop palette and typography
+
+Inter is selected in KDE: general, menus, toolbars and window titles 10 pt,
+small text 9 pt, monospace Noto Sans Mono 10 pt retained. Anti-aliasing on,
+slight hinting, no subpixel rendering. Font weight and exact package
+inventory have not been independently verified. No terminal-specific edits.
+
+A separate user-local `GraphiteCharcoal2.colors` was derived from
+GraphiteCharcoal.colors without replacing it. The operator activated it
+through the Colors KCM, using the scheme's accent. Core mappings:
+view #1A1A1A, window/header #242424, button #303030, alternate/hover
+#383838 where applicable, accent #87ACC7, text #E8EBEE and secondary
+#B6C0C8, semantic positive #83B99A, neutral #E0B778, negative #E39A9A.
+Selection uses accent fill and dark text; additional selection/link colors
+are adapter-level proposals. KDE's native palette roles do not implement
+every Graphite token or custom motion state. Test selected/disabled
+contrast, inactive windows and varied apps before broader promotion.
+
+### GDS2.21 — Fluent icon pilot
+
+`~/.local/share/icons/GraphiteFluent-Dark-v01` is installed and selected.
+Ten Microsoft Fluent Regular 20 SVG action mappings:
+go-previous, go-next, go-up, view-refresh, edit-find, edit-cut, edit-copy,
+edit-paste, edit-delete, list-add. Source retrieved from the official
+Microsoft repository at a recorded commit; original SVGs, MIT license
+and source hashes are retained in the local theme. KDE recoloring classes
+were added. Inheritance: breeze-dark,breeze,hicolor. No wholesale file-type,
+app-brand or tray icon replacement. Dolphin screenshots show readable
+navigation/menu icons and steel-blue folders; folder icons are inherited
+and not newly authored. Full ten-icon runtime coverage and contrast on
+selected/disabled/light backgrounds are not verified.
+
+Operator readback confirmed:
+```text
+ColorScheme=GraphiteCharcoal2
+Theme=GraphiteFluent-Dark-v01
+widgetStyle=Breeze
+```
+
+### GDS2.22 — Union geometry pilot, not system deployment
+
+Installed environment: Qt 6.11.2-3.fc45, plasma-union 6.8.3-1.fc45.
+UnionWidgetsStyle.so is owned by plasma-union; Breeze and Kvantum plugins
+remain available. Union's bundled Breeze CSS style is BSD-2-Clause,
+authors Arjen Hiemstra and Akseli Lahtinen, input version 1. Metadata labels
+Union in development and its system style entry Hidden=true. It is a
+candidate native KDE styling adapter, not yet a stable replacement for
+Breeze. Preserve original packages and license notices.
+
+Reference files under /usr/share/union/styles/breeze/contents/css:
+variables.css defines geometry and kcolorscheme role mappings; button.css,
+bars.css, check.css, text.css, tabs.css, popup.css, delegate.css and other
+files style separate control families. Local styles inherit a copied
+reference implementation, not an automatically updated upstream overlay.
+
+Local LAB root: ~/Projekty/Graphite-Union-LAB. Installed user styles:
+- graphite-balanced-v01: corner radius 5 -> 8 px.
+- graphite-balanced-v02: button default size 32 -> 36 px; font KCM opened
+  successfully. Actual control dimensions and Qt Quick coverage unmeasured.
+- graphite-balanced-v03: imported graphite-slider.css with 4 px orientation
+  dimension overrides and a target 20 px circular handle, accent center
+  and static hover/press colors. KDialog appeared to show a second track.
+- graphite-balanced-v04: removed the forced orientation dimensions,
+  preserved native track geometry and Fluent-like handle styling. The
+  dense KDialog marks still resemble a second track.
+
+Comparison of native Breeze, original Breeze Union and v02 showed the
+extra band in unmodified Union as well. A separately compiled minimal
+Qt Widgets QSlider probe, launched with
+`QT_STYLE_OVERRIDE=Union UNION_STYLE_NAME=graphite-balanced-v04`, printed
+`STYLE: "union"`. Both NoTicks and TicksAbove with interval 10 appeared
+correct in the wider test window. This supports the dense-tick rendering
+hypothesis, rather than proving a duplicate groove or a Graphite-only bug.
+Exact KDialog interval and dense-tick behavior at matched widths remain
+unverified. Do not remove meaningful tick marks globally.
+
+Next GDS2.22I: one bounded native control gallery, comparing Breeze and
+v04 for horizontal/vertical sliders, dense and sparse ticks, focus,
+disabled/hover/pressed states, buttons, text fields, tabs, combo boxes,
+checks/switches and popup behavior. Test narrow widths and scaling,
+keyboard/mouse/physical Wayland interaction and Qt Quick separately.
+No additional variants or global activation until the pilot is assessed.
+Balanced Motion, pointer-aware Reveal and real frame/performance parity
+are not implemented or verified in Union. Qt Core extraction remains
+pending evidence; GTK adapter remains the independent OpenXplorer priority.
+
+Use isolated process launch with QT_STYLE_OVERRIDE=Union and
+UNION_STYLE_NAME=graphite-balanced-v04; no environment export in the
+desktop session. Return to ordinary launches with Breeze. Existing
+appearance fallbacks: previous GraphiteCharcoal color scheme, breeze-dark
+icons, MacGoldenGateLiquidKde-Dark decoration, previous font choices.
+Verify exact configuration backups before any restoration. No restore
+baseline promotion. A 92% inotify instance warning was observed;
+max_user_instances=128, max_user_watches=118831. Diagnose owners before
+changing limits; no sysctl changes were made.
+
+Graphite Sets is deferred: possible compositor-level window grouping
+rather than embedding arbitrary foreign application windows into GTK4.
+No HyprKwin/KWin behavior changes or Sets implementation at this checkpoint.
+
+```text
+DESKTOP_APPEARANCE=OPERATOR_APPROVED_LOCAL_PILOT
+UNION_V04=LAB_VISUAL_SLIDER_PASS_BOUNDED
+DENSE_TICKS=OPEN
+UNION_GLOBAL_STYLE=NO
+SYSTEM_WIDGET_STYLE=BREEZE
+GDS2.22I=NEXT
+GRAPHITE_MOTION_UNION=NOT_VERIFIED
+FINDER_DEVELOPMENT=FROZEN
+PRODUCTION_MIGRATION=HOLD
+DEPLOYMENT_GATE=HOLD
+```
