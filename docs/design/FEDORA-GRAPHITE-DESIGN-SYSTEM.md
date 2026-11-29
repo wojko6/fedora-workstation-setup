@@ -526,3 +526,182 @@ REFERENCE_TOKENS=DESIGN_CANDIDATE
 RUNTIME_VALIDATION=NOT_TESTED
 DEPLOYMENT_GATE=HOLD
 ```
+
+
+## 13. Graphite 2.0 — gallery, Balanced Motion and adapter priorities (2026-11-29)
+
+This checkpoint supersedes the unstarted-Gallery status at the end of section
+12. The original section and the exact design.1 token snapshot remain
+historical reference evidence. All runtime results below are reported by the
+operator/Codex in the session; local source, raw logs, patches and test
+artifacts have not been independently inspected from this repository.
+No production installation or promotion is authorized.
+
+### GDS2.11 — isolated reference gallery
+
+The Qt 6 Widgets Component Gallery was built locally in
+`~/Projekty/Graphite-Component-Gallery`, using the pinned design.1 input
+from commit `252537e9b1031ac9aa5a97b04508ba210bbdd446`. The reported
+Release build, token validation and offscreen checks at 100/125/150/200%
+passed. Bundled Inter and a local Microsoft Fluent Regular subset were used;
+Qt semantic icons cover missing glyphs. Asset provenance and redistribution
+obligations still require review. Keyboard interaction, focus return,
+slider accessibility, reduced motion and context-menu geometry at the first
+Qt Show event were covered. A private Wayland session opened the gallery,
+but synthetic input could not open a grabbing popup. First presented popup
+frame, physical input and real KDE Wayland behavior remain unverified.
+
+### GDS2.12A/B — reusable interaction policy
+
+- **GM-FOCUS-001:** suppress decorative blue focus outlines following pointer
+  input on non-editing controls; restore visible keyboard focus when keyboard
+  navigation resumes. Preserve real focus, accessible semantics, text editing
+  focus and the independent active-navigation indicator.
+- **GM-REVEAL-001:** pointer-aware Fluent Reveal-inspired local illumination,
+  subtle press feedback and animated tab/sidebar selection indicators.
+  Preserve layout geometry, immediate input and static feedback in reduced
+  motion mode.
+- **GM-PERF-001:** a shared scheduler, localized/coalesced repaints, no layout
+  recalculation for visual-only effects, no separate animation process and
+  zero scheduler ticks when idle or stationary after transitions settle.
+  Stop work for hidden or destroyed controls. Validate actual costs rather
+  than promising GPU acceleration or a fixed frame rate.
+
+Reported Release, token and four scale checks passed. The private Wayland
+output was matched to KDE's 179.999 Hz refresh rate. CPU percentages below
+are relative to one logical core, not total machine utilization.
+
+| Scenario | Static hover | Dynamic motion A/B |
+| --- | ---: | ---: |
+| Idle | 0.004% | 0.003% |
+| Sustained movement within one control | 2.7% | 14.4% |
+| Rapid crossings | 14.2% | 22.1% |
+
+Zero scheduler ticks were reported at idle, stationary hover and recovery.
+Following retained warm-up allocations, the one-minute stress test showed
+RSS variation of 12 KiB and PSS variation of 16 KiB. These variations are
+not the absolute memory overhead of the engine and do not prove long-term
+absence of leaks. Qt repaint timing is not presented FPS.
+
+### GDS2.12D — Balanced Motion (operator visual acceptance)
+
+The operator selected variant B and subsequently accepted its appearance in
+the gallery. Reference parameters: peak Reveal opacity 18% (0.18), radius
+70 logical px, fade-in 100 ms, fade-out 150 ms and immediate pointer
+tracking. Keep press feedback, animated selection, keyboard focus and
+reduced-motion semantics. Do not increase complexity merely to intensify
+the effect. No change to Charcoal, Inter, Balanced geometry or Fluent icons.
+
+Implementation was reported in a writable gallery copy because the original
+project was mounted read-only. The patch passed an applicability check;
+this does not establish that it was applied to the original. The operator
+accepted the visual candidate, not a production deployment. Record the
+exact candidate path/hash and retain the accepted snapshot before extraction.
+
+The reported GDS2.12D build/regression checks passed at 100/125/150/200%.
+The private Wayland runner was blocked by a D-Bus socket permission error,
+so the following comparison used matched 60 Hz offscreen runs (median of
+three per variant), not the earlier private-Wayland numbers:
+
+| Metric | GDS2.12A/B | GDS2.12D |
+| --- | ---: | ---: |
+| Idle CPU | 0.004% | 0.004% |
+| Movement within one control CPU | 6.265% | 6.257% |
+| Rapid-crossing CPU | 12.599% | 11.825% |
+| Final crossing stress-window CPU | 13.09% | 15.43% |
+| Recovery PSS | 17,552 KiB | 17,917 KiB |
+| Rapid-crossing repaint request gap p95 | 8.67 ms | 8.77 ms |
+
+Both variants reported zero scheduler ticks and zero paints at idle and
+stationary hover; all 54 measured phases reported zero layout requests.
+Recovery PSS increased by 365 KiB. CPU rose in all four sustained crossing
+stress windows; final window +2.34 percentage points. The measurements
+support bounded idle efficiency, not a universal performance pass. Retest
+physical pointer input, grabbing popups, frame presentation and sustained
+load in actual KDE Wayland at 180 Hz. The original total engine-overhead
+target (less than 5 MiB) is not established by comparing two dynamic
+variants. Treat the target of at most one frame of input latency as
+unverified.
+
+### Central reference token revision
+
+[GRAPHITE-2.0-TOKENS.json](GRAPHITE-2.0-TOKENS.json) is now
+`2.0.0-design.2`, a documentation-level candidate carrying the accepted
+Balanced Motion parameters and interaction policy. Existing palette,
+typography, geometry and icon values are unchanged. The exact previous
+[design.1 snapshot](https://github.com/wojko6/fedora-workstation-setup/blob/252537e9b1031ac9aa5a97b04508ba210bbdd446/docs/design/GRAPHITE-2.0-TOKENS.json)
+remains available by commit. The new JSON field names and version are
+proposed canonical schema mappings; the actual local GDS2.12D token file
+and loader have not been inspected. JSON syntax validation is not loader
+compatibility. Reconcile the schema/version and run the consumer tests
+before replacing any locally pinned token file. Do not mutate the accepted
+snapshot or silently make an incompatible version active.
+
+### GDS2.13 / GDS2.14 — Graphite Qt Core
+
+The reported read-only audit proposed and the operator approved:
+`Graphite Qt Core 0.1.0`, a static Qt 6.8+ Widgets library, exported as
+`Graphite::QtCore`. Qt 6.8 is the current reference minimum because the
+gallery uses QChronoTimer. Keep an explicit small public API, resource
+ownership and initialization/cleanup, package/version checks and native
+widget accessibility. The library owns token loading/validation, palette,
+typography, Fluent icon resources, shared style, motion, focus policy,
+reduced motion, sliders and switches. Gallery owns its pages, labels,
+actions and showcase-specific presentation.
+
+The audit found an existing Finder Breeze-based style plugin, app-specific
+QSS and SVGs, but no shared token loader or motion engine in the inspected
+component. Finder's declared Qt 6.4 minimum is historical context, not a
+request to raise its minimum or integrate the new library. A static library
+requires consumer rebuilds for code changes; central token versioning does
+not imply that arbitrary applications pick up code or resource updates
+without rebuilding.
+
+GDS2.14 extraction is approved in principle, but implementation/validation
+results have not yet been supplied at this checkpoint. Preserve exact
+GDS2.12D source and resources; independently build the library and a Gallery
+consumer, verify exported CMake integration, loader/version compatibility,
+licensing, resource lifecycle, regressions, four scale checks and matched
+performance/visual parity. No global install or new remote repository.
+Do not confuse extraction approval with completed extraction.
+
+### File-manager strategy — explicit operator decision
+
+- **Graphite Finder:** development frozen; no new visual integration or
+  Qt Core adoption work. Preserve the current working default until a
+  separately accepted replacement and rollback plan exist. Removal is
+  conditional on successful migration to OpenXplorer, not authorized now.
+- **OpenXplorer (Rust/GTK4):** selected target successor, not yet production
+  accepted. Prioritize app-scoped GTK4 adapter evaluation after the relevant
+  file-manager lab gates. Use shared semantic tokens and equivalent motion/
+  focus rules, not the Qt binary or a blind copy of Qt geometry. Respect GTK
+  native keyboard, accessibility, file operations and renderer behavior.
+- **LinuxFiles (C#/Uno):** alternative/comparison only at this checkpoint;
+  Uno adapter deferred while LF.09B is HOLD. Do not duplicate development
+  between agents.
+- Qt Core remains the reference implementation for Qt, not a prerequisite
+  for running GTK4. Keep future toolkit adapters independent and versioned.
+  No new standalone Graphite Files product, KDE/KWin changes or terminal
+  redesign.
+
+Before switching defaults, validate functionality, navigation, file
+operations, localization, resource cost, physical input, native
+integration (including portal OpenDirectory / reveal-in-folder behavior),
+migration and rollback in real KDE Wayland. Verify OpenXplorer upstream
+license obligations for any eventual distribution; keep original branding
+and review all bundled assets. Document residual exceptions. Do not remove
+Finder until the replacement has passed the agreed gate and the operator
+explicitly authorizes migration/removal.
+
+```text
+GDS2.11=REPORTED_BOUNDED_TECHNICAL_PASS
+GDS2.12D=OPERATOR_VISUAL_ACCEPTED
+GDS2.13=REPORTED_READ_ONLY_AUDIT_COMPLETE
+GDS2.14=APPROVED_IMPLEMENTATION_PENDING_REPORT
+DESIGN_2_LOADER_COMPATIBILITY=NOT_VERIFIED
+REAL_KDE_180HZ_PRESENTATION_AND_POPUPS=NOT_VERIFIED
+FINDER_DEVELOPMENT=FROZEN
+OPENXPLORER_TARGET_SUCCESSOR=YES
+PRODUCTION_MIGRATION=HOLD
+DEPLOYMENT_GATE=HOLD
+```
