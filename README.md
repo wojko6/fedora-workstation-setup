@@ -1,6 +1,19 @@
 # Fedora Workstation Setup
 
-> **2026-11-26 source-state reconciliation (not a runtime test):** installer preflight/check-mode [issue #31](https://github.com/wojko6/fedora-workstation-setup/issues/31) remains open. [PR #70](https://github.com/wojko6/fedora-workstation-setup/pull/70) is OPEN/DRAFT, HEAD `3340d9fd664bc747463ffbc3cfa7cd85fbf3d9a1`; [Static checks run 45628171780](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45628171780) completed successfully on that exact HEAD. The candidate is not on `main`; review, Fedora 44/GNOME clean-room replay and physical acceptance remain pending. Do not use the candidate's `--check` instructions as an installed `main` capability. Historical Fedora 44/GNOME 50.5 restore evidence is unchanged; Fedora 45/KDE restore and deployment remain HOLD.
+## Current status — 2026-11-30
+
+| Area | Status |
+| --- | --- |
+| Physical workstation | Fedora 45 / KDE Wayland; Plasma/KWin 6.8.3 reported in GF.04A. Older Nov 10 hardware snapshot below is dated evidence. |
+| Last accepted reproducible restore | Fedora 44 / GNOME 50.5; Fedora 45/KDE clean-room restore HOLD |
+| Default file manager | Finder; development frozen, no OpenXplorer takeover |
+| OpenXplorer LAB | GF.03B.8 Polish GUI operator 8/8 PASS; GF.04A read-only PASS; GF.04B staging 17/17 with stubs; GF.04C real private bus NOT_STARTED |
+| Graphite Desktop | Qt pilot SIGSEGV unresolved, further diagnostics deferred; system Breeze retained |
+| Installer | [Draft #70](https://github.com/wojko6/fedora-workstation-setup/pull/70), HEAD `a27cc90e`, [static CI PASS](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45781514263), not mergeable at review; no installed capability or physical restore proof |
+
+Start with [PROJECT-STATUS](PROJECT-STATUS.md), [Nov 30 worklog](docs/WORKLOG-2026-11-30.md) and [recovery documentation](docs/DISASTER-RECOVERY.md). Results are scoped to their reported evidence; no new deployment or restore approval.
+
+> **2026-11-26 source-state reconciliation (historical snapshot; see current status above; not a runtime test):** installer preflight/check-mode [issue #31](https://github.com/wojko6/fedora-workstation-setup/issues/31) remains open. [PR #70](https://github.com/wojko6/fedora-workstation-setup/pull/70) is OPEN/DRAFT, HEAD `3340d9fd664bc747463ffbc3cfa7cd85fbf3d9a1`; [Static checks run 45628171780](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45628171780) completed successfully on that exact HEAD. The candidate is not on `main`; review, Fedora 44/GNOME clean-room replay and physical acceptance remain pending. Do not use the candidate's `--check` instructions as an installed `main` capability. Historical Fedora 44/GNOME 50.5 restore evidence is unchanged; Fedora 45/KDE restore and deployment remain HOLD.
 
 Reproducible setup for my Fedora workstation.
 
