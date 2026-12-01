@@ -1,5 +1,7 @@
 # Documentation index
 
+- [WORKLOG-2026-11-30.md](WORKLOG-2026-11-30.md) — OpenXplorer LAB: 2,922/2,922 linguistic audit, all seven REVIEW resolved, GF.03B.8 operator GUI 8/8 PASS; GF.04A read-only PASS, GF.04B packaging 17/17 PASS; GF.04C NOT_STARTED. Real bus, Trash/remote, rollback and performance NOT_TESTED. Qt pilot deferred after V0 runtime PASS; deployment HOLD.
+
 > **2026-11-26 source-state reconciliation (not a runtime test):** installer preflight/check-mode [issue #31](https://github.com/wojko6/fedora-workstation-setup/issues/31) remains open. [PR #70](https://github.com/wojko6/fedora-workstation-setup/pull/70) is OPEN/DRAFT, HEAD `3340d9fd664bc747463ffbc3cfa7cd85fbf3d9a1`; [Static checks run 45628171780](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45628171780) completed successfully on that exact HEAD. The candidate is not on `main`; review, Fedora 44/GNOME clean-room replay and physical acceptance remain pending. Do not use the candidate's `--check` instructions as an installed `main` capability. Historical Fedora 44/GNOME 50.5 restore evidence is unchanged; Fedora 45/KDE restore and deployment remain HOLD.
 
 This directory contains the reviewed operational and validation documentation for the Fedora workstation desired state.
