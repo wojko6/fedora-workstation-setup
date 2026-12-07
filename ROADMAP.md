@@ -1,7 +1,7 @@
 # Fedora Workstation Engineering Roadmap
 
 **Status:** active roadmap  
-**Current physical host (2026-11-10):** Fedora 45 / KDE Plasma 6.8.2 / NVIDIA 620.70.06  
+**Historical physical host snapshot (2026-11-10):** Fedora 45 / KDE Plasma 6.8.2 / NVIDIA 620.70.06  
 **Last accepted reproducible baseline:** Fedora 44 / GNOME Shell 50.5 / Wayland (historical; Fedora 45 promotion pending)  
 **Umbrella tracker:** [Issue #17](https://github.com/wojko6/fedora-workstation-setup/issues/17)
 
@@ -13,6 +13,12 @@ detailed acceptance criteria. PROJECT-STATUS.md remains the source of truth for
 what is already physically accepted.
 
 The roadmap must never blur planned work into the accepted desired state.
+
+## 2026-12-07 — Bounded file-manager migration and maintenance
+
+- OpenXplorer 2.0.29 Fedora r3 locally accepted; migration CLOSED, local deployment PASS, MAINTENANCE. The operator reported 5/5 later directory-handler and Meta+E checks passing. Graphite Finder discontinued after separately approved cleanup and passing postcheck; older Finder-default plans and checkpoints are historical.
+- Preserve the r2 rollback point. Shared KDE bus, full R3.06, remaining device/theme checks and actual r2 rollback launch remain NOT_TESTED. The historical 160/160 laboratory cases were not rerun at deployment.
+- General DEPLOYMENT_GATE=HOLD. Fedora 44/GNOME remains the last accepted reproducible restore baseline; Fedora 45/KDE clean-room restore HOLD. Installer #70 remains draft and not mergeable; no installer promotion. [Dated checkpoint](docs/WORKLOG-2026-12-07.md).
 
 ## 2026-11-28 — Browser efficiency checkpoint
 
