@@ -14,7 +14,13 @@ what is already physically accepted.
 
 The roadmap must never blur planned work into the accepted desired state.
 
-## 2026-12-07 — Bounded file-manager migration and maintenance
+## 2026-12-13 — OpenXplorer R4.2 maintenance checkpoint
+
+- Local R4.2 RPM installation confirmed; bounded context-menu acceptance PASS. Development closed, MAINTENANCE. No new implementation task is opened by this documentation update.
+- R4.2 rollback, Meta+E and pinned icon are not separately confirmed. Historical R3 results and R3-to-R2 procedures retain their original scope.
+- Fedora 45/KDE clean-room restore and general DEPLOYMENT_GATE remain HOLD; the accepted Fedora 44/GNOME reproducible baseline does not change. Graphite Desktop remains deferred, Finder discontinued. Installer PR #70 remains an unmerged draft.
+
+## 2026-12-07 — Historical bounded file-manager migration and maintenance
 
 - OpenXplorer 2.0.29 Fedora r3 locally accepted; migration CLOSED, local deployment PASS, MAINTENANCE. The operator reported 5/5 later directory-handler and Meta+E checks passing. Graphite Finder discontinued after separately approved cleanup and passing postcheck; older Finder-default plans and checkpoints are historical.
 - Preserve the r2 rollback point. Shared KDE bus, full R3.06, remaining device/theme checks and actual r2 rollback launch remain NOT_TESTED. The historical 160/160 laboratory cases were not rerun at deployment.

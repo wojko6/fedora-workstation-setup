@@ -1,16 +1,16 @@
 # Fedora Workstation Setup
 
-## Current status — 2026-12-07 (operator-reported)
+## Current status — 2026-12-13 (operator-reported; documentation-only refresh)
 
 | Area | Status |
 | --- | --- |
 | Physical workstation | Fedora 45 / KDE Wayland; earlier hardware and software snapshots are historical |
 | Last accepted reproducible restore | Fedora 44 / GNOME 50.5; Fedora 45/KDE clean-room restore HOLD |
-| Default file manager | OpenXplorer 2.0.29 Fedora r3; local directory-handler and Meta+E migration passed 5/5 bounded operator checks |
-| OpenXplorer | Local installation accepted; migration CLOSED; MAINTENANCE. Historical lab matrix 160/160 PASS, not repeated during deployment |
-| Remaining qualification | Shared KDE bus, full R3.06, actual r2 rollback launch and remaining device/theme checks NOT_TESTED |
+| File manager | OpenXplorer Fedora R4.2 locally installed; December 7 R3 default-handler and Meta+E migration passed 5/5 bounded checks, **not requalified for R4.2** |
+| OpenXplorer | R4.2 local RPM installation confirmed; context-menu acceptance PASS in bounded scope; MAINTENANCE. R3 migration CLOSED and historical 160/160 LAB PASS remain dated evidence |
+| Remaining qualification | R4.2 rollback, Meta+E and pinned icon not separately confirmed. Historical R3 limitations (shared KDE bus, full R3.06, r2 rollback and device/theme checks) remain NOT_TESTED in their scope |
 | Graphite Finder | Project discontinued; removed in a separately approved local cleanup, postcheck PASS |
-| Graphite Desktop | November 30 Qt pilot SIGSEGV remains unresolved in the available evidence; system-wide integration not promoted |
+| Graphite Desktop | Deferred by operator; historical November 30 Qt pilot SIGSEGV unresolved in available evidence; no system-wide integration promoted |
 | Installer | [Draft #70](https://github.com/wojko6/fedora-workstation-setup/pull/70), HEAD `a27cc90e`, [static CI PASS](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45781514263), not mergeable at review; no installed capability or physical restore proof |
 
 Local operator acceptance is not a general deployment or installer promotion.
