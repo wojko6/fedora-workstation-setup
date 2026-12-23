@@ -1,6 +1,8 @@
 # Fedora Workstation Setup
 
-## Current status — 2026-12-13 (operator-reported; documentation-only refresh)
+**2026-12-20 — latest recorded file-manager checkpoint (documentation only):** OpenXplorer Fedora R5 (`openxplorer-native-2.1.6-1.r5.fc45.x86_64`) is the reported local installation and remains in maintenance. Cargo check, packaging and bounded visual/startup acceptance were recorded. Full regression was waived for this checkpoint; R5 file operations and rollback remain NOT_TESTED, source-to-package provenance HOLD. This is not a new verification or general deployment. Fedora 44/GNOME 50.5 remains the last accepted reproducible restore; Fedora 45/KDE restore and deployment HOLD. R4.2 and R3 records below remain historical; upstream 2.1.10 is not a claim of local installation.
+
+## Historical status — 2026-12-13 (documentation-only refresh)
 
 | Area | Status |
 | --- | --- |
@@ -17,7 +19,7 @@ Local operator acceptance is not a general deployment or installer promotion.
 DEPLOYMENT_GATE=HOLD outside this workstation; Fedora 45/KDE restore remains HOLD.
 Start with [PROJECT-STATUS](PROJECT-STATUS.md), [December 7 worklog](docs/WORKLOG-2026-12-07.md), [November 30 historical worklog](docs/WORKLOG-2026-11-30.md), [recovery documentation](docs/DISASTER-RECOVERY.md) and [security policy](SECURITY.md). Earlier dated Finder and laboratory checkpoints below are historical.
 
-> **2026-11-26 source-state reconciliation (historical snapshot; see current status above; not a runtime test):** installer preflight/check-mode [issue #31](https://github.com/wojko6/fedora-workstation-setup/issues/31) remains open. [PR #70](https://github.com/wojko6/fedora-workstation-setup/pull/70) is OPEN/DRAFT, HEAD `3340d9fd664bc747463ffbc3cfa7cd85fbf3d9a1`; [Static checks run 45628171780](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45628171780) completed successfully on that exact HEAD. The candidate is not on `main`; review, Fedora 44/GNOME clean-room replay and physical acceptance remain pending. Do not use the candidate's `--check` instructions as an installed `main` capability. Historical Fedora 44/GNOME 50.5 restore evidence is unchanged; Fedora 45/KDE restore and deployment remain HOLD.
+> **2026-11-26 source-state reconciliation (historical snapshot; see the latest checkpoint above; not a runtime test):** installer preflight/check-mode [issue #31](https://github.com/wojko6/fedora-workstation-setup/issues/31) remains open. [PR #70](https://github.com/wojko6/fedora-workstation-setup/pull/70) is OPEN/DRAFT, HEAD `3340d9fd664bc747463ffbc3cfa7cd85fbf3d9a1`; [Static checks run 45628171780](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45628171780) completed successfully on that exact HEAD. The candidate is not on `main`; review, Fedora 44/GNOME clean-room replay and physical acceptance remain pending. Do not use the candidate's `--check` instructions as an installed `main` capability. Historical Fedora 44/GNOME 50.5 restore evidence is unchanged; Fedora 45/KDE restore and deployment remain HOLD.
 
 Reproducible setup for my Fedora workstation.
 
