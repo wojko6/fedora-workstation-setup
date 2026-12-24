@@ -1,6 +1,6 @@
 # Fedora Workstation Setup
 
-**2026-12-20 — latest recorded file-manager checkpoint (documentation only):** OpenXplorer Fedora R5 (`openxplorer-native-2.1.6-1.r5.fc45.x86_64`) is the reported local installation and remains in maintenance. Cargo check, packaging and bounded visual/startup acceptance were recorded. Full regression was waived for this checkpoint; R5 file operations and rollback remain NOT_TESTED, source-to-package provenance HOLD. This is not a new verification or general deployment. Fedora 44/GNOME 50.5 remains the last accepted reproducible restore; Fedora 45/KDE restore and deployment HOLD. R4.2 and R3 records below remain historical; upstream 2.1.10 is not a claim of local installation.
+**2026-12-20 — latest recorded file-manager checkpoint (documentation only):** OpenXplorer Fedora R5 (`openxplorer-native-2.1.6-1.r5.fc45.x86_64`) is the reported local installation and remains in maintenance. Cargo check, packaging and bounded visual/startup acceptance were recorded. Full regression was waived for this checkpoint; R5 file operations and rollback remain NOT_TESTED, source-to-package provenance HOLD. This is not a new verification or general deployment. Fedora 44/GNOME 50.5 remains the last accepted reproducible restore; Fedora 45/KDE restore and deployment HOLD. R4.2 and R3 records below remain historical. Upstream 2.1.10 has not been confirmed installed locally.
 
 ## Historical status — 2026-12-13 (documentation-only refresh)
 
