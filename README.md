@@ -19,7 +19,7 @@ Local operator acceptance is not a general deployment or installer promotion.
 DEPLOYMENT_GATE=HOLD outside this workstation; Fedora 45/KDE restore remains HOLD.
 Start with [PROJECT-STATUS](PROJECT-STATUS.md), [December 7 worklog](docs/WORKLOG-2026-12-07.md), [November 30 historical worklog](docs/WORKLOG-2026-11-30.md), [recovery documentation](docs/DISASTER-RECOVERY.md) and [security policy](SECURITY.md). Earlier dated Finder and laboratory checkpoints below are historical.
 
-> **2026-11-26 source-state reconciliation (historical snapshot; see the latest checkpoint above; not a runtime test):** installer preflight/check-mode [issue #31](https://github.com/wojko6/fedora-workstation-setup/issues/31) remains open. [PR #70](https://github.com/wojko6/fedora-workstation-setup/pull/70) is OPEN/DRAFT, HEAD `3340d9fd664bc747463ffbc3cfa7cd85fbf3d9a1`; [Static checks run 45628171780](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45628171780) completed successfully on that exact HEAD. The candidate is not on `main`; review, Fedora 44/GNOME clean-room replay and physical acceptance remain pending. Do not use the candidate's `--check` instructions as an installed `main` capability. Historical Fedora 44/GNOME 50.5 restore evidence is unchanged; Fedora 45/KDE restore and deployment remain HOLD.
+> **2026-11-26 source-state reconciliation (historical snapshot; see the latest checkpoint above; not a runtime test):** installer preflight/check-mode [issue #31](https://github.com/wojko6/fedora-workstation-setup/issues/31) remains open. [PR #70](https://github.com/wojko6/fedora-workstation-setup/pull/70) is OPEN/DRAFT, HEAD `3340d9fd664bc747463ffbc3cfa7cd85fbf3d9a1`; [Static checks run 45628171780](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45628171780) completed successfully on that exact HEAD. The candidate is not on `main`; review, Fedora 44/GNOME clean-room replay and physical acceptance remain pending. The candidate instructions below apply only to the PR source branch until source integration, not to the existing installed `main` capability. Source integration alone does not establish restore acceptance. Historical Fedora 44/GNOME 50.5 restore evidence is unchanged; Fedora 45/KDE restore and deployment remain HOLD.
 
 Reproducible setup for my Fedora workstation.
 
@@ -190,16 +190,31 @@ The proposed [Fedora Graphite Design System](docs/design/FEDORA-GRAPHITE-DESIGN-
 
 ## Restore flow
 
+**Candidate instructions for PR #70 (Fedora 44/GNOME only).** Use an explicitly reviewed checkout containing the candidate preflight code; the current `main` branch is not evidence that these options are available. Do not run these commands to restore Fedora 45/KDE. `--check` validates and prints the plan without executing the restore stages; `--apply` changes the host and requires separate approval.
+
 ```bash
 git clone https://github.com/wojko6/fedora-workstation-setup.git
 cd fedora-workstation-setup
+```
 
+Before continuing, select the reviewed PR revision in this checkout and verify that it contains the candidate `install.sh` and `scripts/install-preflight.sh`. Do not pass `--check` to the legacy installer: revisions without this option may execute the restore instead.
+
+```bash
 # Review the trusted physical Wi-Fi profile first; do not derive trust
 # automatically from whichever network happens to be active.
 nmcli -f NAME,UUID,TYPE connection show
 
-TRUSTED_WIFI_UUID='<reviewed-networkmanager-uuid>' bash install.sh
+export TRUSTED_WIFI_UUID='<reviewed-networkmanager-uuid>'
+bash install.sh --check
 ```
+
+Only after reviewing the plan, resolving any failures and obtaining separate approval to change the host:
+
+```bash
+bash install.sh --apply
+```
+
+Both commands run the same local preflight; `--apply` runs a fresh preflight before any stage. A mandatory failure blocks all restore stages. Calling `bash install.sh` without arguments runs the checked apply path, not the read-only check. A passing preflight is not a successful restore; an apply-stage failure may leave partial host changes. See the [restore procedure](docs/RESTORE.md#installer-preflight-and-retry) for exit codes, deferred dependencies and retry instructions.
 
 On a physical host, `TRUSTED_WIFI_UUID` is mandatory and is deliberately kept outside Git. The firewalld stage rejects an active Wi-Fi connection whose UUID does not match the reviewed value before changing NetworkManager or firewalld state. `TRUSTED_WIFI_PROFILE` may additionally be supplied to pin the expected human-readable profile name. In a virtualized clean-room environment without a trusted physical Wi-Fi profile, the trusted-Wi-Fi firewall stage is an explicit environment `SKIP`.
 
