@@ -1,0 +1,175 @@
+{
+  "version": "2.0.0-design.2",
+  "status": "operator-approved design direction; Balanced Motion visually accepted in isolated gallery; canonical design.2 loader compatibility pending; production untested",
+  "units": {
+    "length": "logical px",
+    "duration": "ms"
+  },
+  "palette": {
+    "name": "Graphite Charcoal",
+    "mode": "dark",
+    "colors": {
+      "canvas": "#1A1A1A",
+      "surface": "#242424",
+      "raised": "#303030",
+      "hover": "#383838",
+      "borderSubtle": "#414141",
+      "textPrimary": "#E8EBEE",
+      "textSecondary": "#B6C0C8",
+      "textDisabled": "#87939E",
+      "accent": "#87ACC7",
+      "onAccent": "#1A1A1A",
+      "success": "#83B99A",
+      "warning": "#E0B778",
+      "error": "#E39A9A",
+      "borderControlCandidate": "#808080",
+      "sliderTrackInactiveCandidate": "#737373"
+    }
+  },
+  "typography": {
+    "family": "Inter",
+    "fallback": "platform sans-serif with locale coverage",
+    "weight": {
+      "regular": 400,
+      "medium": 500
+    },
+    "size": {
+      "pageTitle": 24,
+      "sectionTitle": 20,
+      "groupTitle": 16,
+      "body": 14,
+      "compact": 13,
+      "metadata": 12
+    }
+  },
+  "geometry": {
+    "name": "Balanced",
+    "spacing": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "radius": {
+      "control": 8,
+      "card": 12,
+      "menu": 8,
+      "dialog": 12
+    },
+    "height": {
+      "compactControl": 30,
+      "standardControl": 36,
+      "prominentControl": 40,
+      "listRow": 32,
+      "menuRow": 32,
+      "sidebarRow": 36,
+      "toolbar": 44,
+      "tabBar": 36
+    },
+    "separator": 1
+  },
+  "icons": {
+    "family": "Microsoft Fluent System Icons",
+    "style": "regular",
+    "sizes": {
+      "compact": 16,
+      "standard": 20,
+      "navigation": 24,
+      "category": 32
+    },
+    "preserveAppBranding": true,
+    "fallback": "native semantic icon"
+  },
+  "components": {
+    "slider": {
+      "style": "Fluent-inspired",
+      "trackHeight": 4,
+      "thumbDiameter": 20,
+      "activeTrack": "accent",
+      "inactiveTrackCandidate": "sliderTrackInactiveCandidate",
+      "originalMockupInactiveTrack": "#555555",
+      "immediateInput": true,
+      "keyboard": true
+    },
+    "switch": {
+      "width": 42,
+      "height": 24
+    },
+    "checkbox": {
+      "width": 20,
+      "height": 20
+    },
+    "focusPolicy": {
+      "pointer": "suppress decorative focus ring on non-editing controls",
+      "keyboard": "visible focus indicator",
+      "textEditing": "preserve appropriate editing focus",
+      "preserveNativeFocusAndAccessibility": true
+    }
+  },
+  "motion": {
+    "duration": {
+      "windowOpen": 200,
+      "windowClose": 160,
+      "minimize": 250,
+      "restore": 220,
+      "tab": 150,
+      "page": 150,
+      "hover": 100,
+      "switch": 120,
+      "contextMenu": 0
+    },
+    "contextMenuFinalSize": true,
+    "interruptible": true,
+    "reducedMotion": true,
+    "preserveExistingKWinBehavior": true,
+    "preserveMagicLamp": true,
+    "reveal": {
+      "profile": "Balanced",
+      "peakOpacity": 0.18,
+      "radius": 70,
+      "fadeIn": 100,
+      "fadeOut": 150,
+      "immediatePointerTracking": true
+    },
+    "pressFeedback": true,
+    "animatedSelectionIndicators": true,
+    "idleSchedulerTicksTarget": 0,
+    "reducedMotionStaticFeedback": true
+  },
+  "quality": {
+    "contrastTarget": {
+      "normalText": 4.5,
+      "largeText": 3,
+      "essentialNonText": 3
+    },
+    "scalePercent": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "status": "bounded isolated Qt gallery tests reported; physical KDE Wayland behavior and canonical design.2 loader compatibility pending"
+  },
+  "integration": {
+    "reference": "Fedora KDE Wayland",
+    "adapters": [
+      "Qt Widgets",
+      "Qt Quick/QML",
+      "Uno",
+      "GTK",
+      "Web"
+    ],
+    "futureOptional": "LiberNT",
+    "deploymentGate": "HOLD"
+  },
+  "provisional": [
+    "typography scale and weight mappings",
+    "component dimensions outside explicitly chosen geometry",
+    "control border and inactive track contrast candidates",
+    "all toolkit mappings and fallback behavior",
+    "all animation timings in native runtime",
+    "design.2 JSON field names and version compatibility with actual gallery and future adapters; reconcile before activation"
+  ]
+}

@@ -38,6 +38,10 @@ release, benchmark, idea, or theoretical compatibility.
 
 ## Active evaluation queue
 
+### Browser follow-up (2026-11-28)
+
+**BR-SEC-01 — DO SPRAWDZENIA (P1):** review GPU sandbox initialization and actual isolation, Yama ptrace policy and ANGLE warnings without disabling existing protections or changing sysctls automatically. **BR-VA-01 — DO SPRAWDZENIA (P2):** after Mesa/Brave updates verify versions, default/stock VA-API profiles, playback, and removal transaction preview; MPEG-2/JPEG stock fallback retained. [Physical-host evidence](labs/browsers/results/2026-11-28-brave-origin-efficiency.md). No new issue or automatic deployment. Cross-browser acceptance remains pending.
+
 | ID | Candidate / upstream | Use case | Priority | Status | Existing tracking |
 | --- | --- | --- | --- | --- | --- |
 | MOB-01 | [NectarLink](https://github.com/thtbee/nectarlink) | Fedora KDE ↔ Poco F8 Pro; notifications, clipboard, transfer, mirroring and possible local-AI alerts | **P1** | **DO SPRAWDZENIA** | Watchlist only; no local issue |

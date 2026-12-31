@@ -1,10 +1,33 @@
 # Fedora Workstation Setup
 
-> **2026-11-26 historical source-state snapshot before integration (not a runtime test):** installer preflight/check-mode [issue #31](https://github.com/wojko6/fedora-workstation-setup/issues/31) remains open. [PR #70](https://github.com/wojko6/fedora-workstation-setup/pull/70) is OPEN/DRAFT, HEAD `3340d9fd664bc747463ffbc3cfa7cd85fbf3d9a1`; [Static checks run 45628171780](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45628171780) completed successfully on that exact HEAD. The candidate is not on `main`; review, Fedora 44/GNOME clean-room replay and physical acceptance remain pending. The candidate instructions below apply to this PR branch only until source merge; source merge alone is not restore acceptance. Historical Fedora 44/GNOME 50.5 restore evidence is unchanged; Fedora 45/KDE restore and deployment remain HOLD.
+**2026-12-20 — latest recorded file-manager checkpoint (documentation only):** OpenXplorer Fedora R5 (`openxplorer-native-2.1.6-1.r5.fc45.x86_64`) is the reported local installation and remains in maintenance. Cargo check, packaging and bounded visual/startup acceptance were recorded. Full regression was waived for this checkpoint; R5 file operations and rollback remain NOT_TESTED, source-to-package provenance HOLD. This is not a new verification or general deployment. Fedora 44/GNOME 50.5 remains the last accepted reproducible restore; Fedora 45/KDE restore and deployment HOLD. R4.2 and R3 records below remain historical. Upstream 2.1.10 has not been confirmed installed locally.
+
+## Historical status — 2026-12-13 (documentation-only refresh)
+
+| Area | Status |
+| --- | --- |
+| Physical workstation | Fedora 45 / KDE Wayland; earlier hardware and software snapshots are historical |
+| Last accepted reproducible restore | Fedora 44 / GNOME 50.5; Fedora 45/KDE clean-room restore HOLD |
+| File manager | OpenXplorer Fedora R4.2 locally installed; December 7 R3 default-handler and Meta+E migration passed 5/5 bounded checks, **not requalified for R4.2** |
+| OpenXplorer | R4.2 local RPM installation confirmed; context-menu acceptance PASS in bounded scope; MAINTENANCE. R3 migration CLOSED and historical 160/160 LAB PASS remain dated evidence |
+| Remaining qualification | R4.2 rollback, Meta+E and pinned icon not separately confirmed. Historical R3 limitations (shared KDE bus, full R3.06, r2 rollback and device/theme checks) remain NOT_TESTED in their scope |
+| Graphite Finder | Project discontinued; removed in a separately approved local cleanup, postcheck PASS |
+| Graphite Desktop | Deferred by operator; historical November 30 Qt pilot SIGSEGV unresolved in available evidence; no system-wide integration promoted |
+| Installer | [Draft #70](https://github.com/wojko6/fedora-workstation-setup/pull/70), HEAD `a27cc90e`, [static CI PASS](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45781514263), not mergeable at review; no installed capability or physical restore proof |
+
+Local operator acceptance is not a general deployment or installer promotion.
+DEPLOYMENT_GATE=HOLD outside this workstation; Fedora 45/KDE restore remains HOLD.
+Start with [PROJECT-STATUS](PROJECT-STATUS.md), [December 7 worklog](docs/WORKLOG-2026-12-07.md), [November 30 historical worklog](docs/WORKLOG-2026-11-30.md), [recovery documentation](docs/DISASTER-RECOVERY.md) and [security policy](SECURITY.md). Earlier dated Finder and laboratory checkpoints below are historical.
+
+> **2026-11-26 source-state reconciliation (historical snapshot; see the latest checkpoint above; not a runtime test):** installer preflight/check-mode [issue #31](https://github.com/wojko6/fedora-workstation-setup/issues/31) remains open. [PR #70](https://github.com/wojko6/fedora-workstation-setup/pull/70) is OPEN/DRAFT, HEAD `3340d9fd664bc747463ffbc3cfa7cd85fbf3d9a1`; [Static checks run 45628171780](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45628171780) completed successfully on that exact HEAD. The candidate is not on `main`; review, Fedora 44/GNOME clean-room replay and physical acceptance remain pending. The candidate instructions below apply only to the PR source branch until source integration, not to the existing installed `main` capability. Source integration alone does not establish restore acceptance. Historical Fedora 44/GNOME 50.5 restore evidence is unchanged; Fedora 45/KDE restore and deployment remain HOLD.
 
 Reproducible setup for my Fedora workstation.
 
 The goal of this repository is to rebuild the workstation after a clean Fedora installation without restoring an old system image. It documents and automates packages, GNOME configuration, extensions, desktop launchers, networking fixes, selected security hardening, and repository-managed localization.
+
+## 2026-11-27 — Graphite Desktop and ABI maintenance (bounded local checkpoint)
+
+The operator restored ShapeCorners against KWin 6.8.3 without restarting the compositor, accepted Finder's rounded corners and hidden local menu, and deployed local ABI Guard 0.3.0-dev3 plus an active 30-minute user timer. 35/35 internal/laboratory tests passed; production apply remains NOOP-only, real alert delivery and post-login activation are pending. [Technical worklog](docs/WORKLOG-2026-11-27.md). Fedora 45/KDE clean-room restore remains HOLD; this is not a repository-managed installer.
 
 ## 2026-11-16 — bounded Finder default and Krema integration
 
@@ -167,21 +190,31 @@ The proposed [Fedora Graphite Design System](docs/design/FEDORA-GRAPHITE-DESIGN-
 
 ## Restore flow
 
+**Candidate instructions for PR #70 (Fedora 44/GNOME only).** Use an explicitly reviewed checkout containing the candidate preflight code; the current `main` branch is not evidence that these options are available. Do not run these commands to restore Fedora 45/KDE. `--check` validates and prints the plan without executing the restore stages; `--apply` changes the host and requires separate approval.
+
 ```bash
 git clone https://github.com/wojko6/fedora-workstation-setup.git
 cd fedora-workstation-setup
+```
 
+Before continuing, select the reviewed PR revision in this checkout and verify that it contains the candidate `install.sh` and `scripts/install-preflight.sh`. Do not pass `--check` to the legacy installer: revisions without this option may execute the restore instead.
+
+```bash
 # Review the trusted physical Wi-Fi profile first; do not derive trust
 # automatically from whichever network happens to be active.
 nmcli -f NAME,UUID,TYPE connection show
 
 export TRUSTED_WIFI_UUID='<reviewed-networkmanager-uuid>'
 bash install.sh --check
-# After reviewing the plan and resolving any failures
+```
+
+Only after reviewing the plan, resolving any failures and obtaining separate approval to change the host:
+
+```bash
 bash install.sh --apply
 ```
 
-Both commands run the same local preflight. A mandatory failure blocks all restore stages. Calling `bash install.sh` without arguments runs the checked apply path. See the [restore procedure](docs/RESTORE.md#installer-preflight-and-retry) for exit codes, deferred dependencies and retry instructions.
+Both commands run the same local preflight; `--apply` runs a fresh preflight before any stage. A mandatory failure blocks all restore stages. Calling `bash install.sh` without arguments runs the checked apply path, not the read-only check. A passing preflight is not a successful restore; an apply-stage failure may leave partial host changes. See the [restore procedure](docs/RESTORE.md#installer-preflight-and-retry) for exit codes, deferred dependencies and retry instructions.
 
 On a physical host, `TRUSTED_WIFI_UUID` is mandatory and is deliberately kept outside Git. The firewalld stage rejects an active Wi-Fi connection whose UUID does not match the reviewed value before changing NetworkManager or firewalld state. `TRUSTED_WIFI_PROFILE` may additionally be supplied to pin the expected human-readable profile name. In a virtualized clean-room environment without a trusted physical Wi-Fi profile, the trusted-Wi-Fi firewall stage is an explicit environment `SKIP`.
 

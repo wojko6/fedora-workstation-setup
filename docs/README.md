@@ -1,10 +1,14 @@
 # Documentation index
 
+- [WORKLOG-2026-11-30.md](WORKLOG-2026-11-30.md) — OpenXplorer LAB: 2,922/2,922 linguistic audit, all seven REVIEW resolved, GF.03B.8 operator GUI 8/8 PASS; GF.04A read-only PASS, GF.04B packaging 17/17 PASS; GF.04C NOT_STARTED. Real bus, Trash/remote, rollback and performance NOT_TESTED. Qt pilot deferred after V0 runtime PASS; deployment HOLD.
+
 > **2026-11-26 source-state reconciliation (not a runtime test):** installer preflight/check-mode [issue #31](https://github.com/wojko6/fedora-workstation-setup/issues/31) remains open. [PR #70](https://github.com/wojko6/fedora-workstation-setup/pull/70) is OPEN/DRAFT, HEAD `3340d9fd664bc747463ffbc3cfa7cd85fbf3d9a1`; [Static checks run 45628171780](https://github.com/wojko6/fedora-workstation-setup/actions/runs/45628171780) completed successfully on that exact HEAD. The candidate is not on `main`; review, Fedora 44/GNOME clean-room replay and physical acceptance remain pending. Do not use the candidate's `--check` instructions as an installed `main` capability. Historical Fedora 44/GNOME 50.5 restore evidence is unchanged; Fedora 45/KDE restore and deployment remain HOLD.
 
 This directory contains the reviewed operational and validation documentation for the Fedora workstation desired state.
 
 ## Restore and recovery
+
+- [WORKLOG-2026-11-26.md](WORKLOG-2026-11-26.md) — bounded physical logrotate repair, rejected Finder G2.6-D, Codex/Craft MCP laboratory and local inference architecture; restore and agent deployment HOLD.
 
 - [RESTORE.md](RESTORE.md) — normal rebuild procedure from a clean Fedora installation.
 - [CLEAN-ROOM-RESTORE-REPORT.md](CLEAN-ROOM-RESTORE-REPORT.md) — clean-room restore validation and lessons learned.
@@ -42,7 +46,13 @@ This directory contains the reviewed operational and validation documentation fo
 - [INC-001 — DNS resolution failure (2026-11-16)](labs/helpdesk/INC-001-dns-resolution-failure-2026-11-16.md) — isolated Debian 13/VirtualBox NAT incident simulation, verified symptom/recovery, root-cause analysis, English Service Desk closure note and CV-safe lab description. **Training exercise, not a production incident.**
 - [INC-002 — DHCP client lease loss and network recovery (2026-11-16)](labs/helpdesk/INC-002-dhcp-lease-loss-and-recovery-2026-11-16.md) — VirtualBox NAT guest lease release/reacquisition, diagnosis and post-fix checks; during-outage ping failure operator-reported without captured console output. **Training exercise, not a production incident.**
 
+## Practical networking labs
+
+- [NET-001 — Dynamic routing and failover (2026-11-28)](labs/networking/NET-001-dynamic-routing-and-failover-2026-11-28.md) — simulated RIP/OSPF/EIGRP, static fallback, loopbacks and passive interfaces; selected fault/recovery paths verified, network-wide and convergence-time testing not performed. **Training lab, not production.**
+
 ## Experimental software and integrations
+
+- [Graphite Efficiency Lab — Browser comparisons](labs/browsers/README.md) — repeatable browser benchmarks and bounded Helium Widevine evidence; no default-browser migration or restore promotion approved.
 
 - [WORKLOG-2026-11-15.md](WORKLOG-2026-11-15.md) — GitHub PR #20/#53/#59/#60 merge record, related ASUS/Engineering Ideas source merges and documentation reconciliation; no live Fedora changes, Finder/default restore HOLD.
 - [WORKLOG-2026-11-14.md](WORKLOG-2026-11-14.md) — Finder Graphite A6587.1–A6587.4 operator build/crash/GUI boundaries, A6588 static dialog audit (12 categories), A6588.1 guided runtime audit pending, and Graphite OS design-only decision; default Finder and Fedora restore promotion remain HOLD.
